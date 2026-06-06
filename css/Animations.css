@@ -1,0 +1,38 @@
+.button:focus {
+    animation-name: buttonAnimation;
+    animation-iteration-count: 1;
+    animation-duration: 200ms;
+    animation-delay: 0;
+    animation-direction: normal;
+    animation-timing-function: ease-out;
+}
+
+@keyframes buttonAnimation {
+    0% {
+        transform: translateX(-1vh);
+    }
+    100% {
+        transform: translate(0vh);
+    }
+}
+
+#volumeSetting .container .container .button:focus {
+    animation-name: popAnimation;
+    animation-iteration-count: 1;
+    animation-duration: 200ms;
+    animation-delay: 0;
+    animation-direction: normal;
+    animation-timing-function: ease-out;
+}
+
+@keyframes popAnimation {
+    0% {
+        scale: 1;
+    }
+    70% {
+        scale: 1.1;
+    }
+    100% {
+        scale: 1;
+    }
+}

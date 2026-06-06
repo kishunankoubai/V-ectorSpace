@@ -1,0 +1,126 @@
+<div class="pageBundle">
+    <div class="page" id="pageStart" data-page="title">
+        <div class="text">クリックしてスタート</div>
+    </div>
+
+    <div class="page" id="title">
+        <div class="headingLabel">V*ectorSpace</div>
+        <div class="container">
+            <div class="button" data-page="stageSelect" data-xy="[0,0]">ステージ選択</div>
+            <div class="button" data-page="howToPlay" data-xy="[0,1]">遊び方</div>
+            <div class="button" data-page="settings" data-xy="[0,2]">設定</div>
+            <div class="button" data-page="bonus" data-xy="[0,3]">オマケ</div>
+            <div class="button" data-page="bonus2" data-xy="[0,4]">オマケ2</div>
+        </div>
+    </div>
+
+    <div class="page" id="stageSelect">
+        <div class="headingLabel">StageSelect</div>
+        <div class="container">
+            <div class="container">
+                <div class="button" data-stage="0" data-xy="[0,0]">Stage0</div>
+                <div class="button" data-stage="1" data-xy="[0,1]">Stage1</div>
+                <div class="button" data-stage="2" data-xy="[0,2]">Stage2</div>
+            </div>
+            <div class="container">
+                <div class="button" data-stage="3" data-xy="[1,0]">Stage3</div>
+                <div class="button" data-stage="4" data-xy="[1,1]">Stage4</div>
+                <div class="button" data-stage="5" data-xy="[1,2]">Stage5</div>
+            </div>
+        </div>
+        <div class="button back" data-xy="[0,3]">戻る</div>
+    </div>
+
+    <div class="page" id="howToPlay">
+        <div class="headingLabel">HowToPlay</div>
+        <div class="text">
+            ・プレイヤーを操作してゴールへ導こう<br />
+            ・矢印は左側からのみ触れられる<br />
+            ・丸に触れるとステージの何かが変化する
+        </div>
+        <div class="button back" data-xy="[0,1]">戻る</div>
+    </div>
+
+    <div class="page" id="settings">
+        <div class="headingLabel">Settings</div>
+        <div class="container">
+            <div class="button" data-xy="[0,0]" data-page="volumeSetting">音量</div>
+            <div class="button" data-xy="[0,1]" data-page="dataSetting">データ管理</div>
+        </div>
+        <div class="button back" data-xy="[0,2]">戻る</div>
+    </div>
+
+    <div class="page" id="volumeSetting">
+        <div class="headingLabel">VolumeSetting</div>
+        <div class="container">
+            <div class="container">
+                <div class="label">BGM</div>
+                <div class="button" data-xy="[0,0]"><p>-</p></div>
+                <div class="label">10</div>
+                <div class="button" data-xy="[1,0]"><p>+</p></div>
+            </div>
+            <div class="container">
+                <div class="label">SE</div>
+                <div class="button" data-xy="[0,1]"><p>-</p></div>
+                <div class="label">10</div>
+                <div class="button" data-xy="[1,1]"><p>+</p></div>
+            </div>
+        </div>
+        <div class="button back" data-xy="[0,2]">戻る</div>
+    </div>
+
+    <div class="page" id="dataSetting">
+        <div class="headingLabel">DataSetting</div>
+        <div class="container">
+            <div class="button" data-page="playDataWarning" data-xy="[0,0]">プレイデータを削除</div>
+            <div class="button" data-page="allDataWarning" data-xy="[0,1]">すべてのデータを削除</div>
+        </div>
+        <div class="button back" data-xy="[0,2]">戻る</div>
+    </div>
+
+    <div class="page" id="playDataWarning" data-layer="1">
+        <div class="headingLabel">確認</div>
+        <div class="button back" data-xy="[0,1]">戻る</div>
+        <div class="container">
+            <div class="text">
+                プレイデータを消去します<br />
+                クリア状態は取り消され、最初からになります<br />
+                本当によろしいですか？
+            </div>
+            <div class="button" data-xy="[0,0]">削除する</div>
+        </div>
+    </div>
+
+    <div class="page" id="allDataWarning" data-layer="1">
+        <div class="headingLabel">確認</div>
+        <div class="button back" data-xy="[0,1]">戻る</div>
+        <div class="container">
+            <div class="text">
+                プレイデータ及び音量設定を消去します<br />
+                クリア状態は取り消され、最初からになります<br />
+                本当によろしいですか？
+            </div>
+            <div class="button" data-xy="[0,0]">削除する</div>
+        </div>
+    </div>
+
+    <div class="page" id="bonus">
+        <div class="headingLabel">ThankYouForPlaying</div>
+        <div class="text">
+            最後まで遊んでいただきありがとうございます<br />
+            <a href="https://ocumcr.github.io/mcr-homepage/?page=top">MCR</a>に他のゲームもあるので遊んでください<br />
+            あとよかったら拡散してください
+        </div>
+        <div class="button back" data-xy="[0,1]">戻る</div>
+    </div>
+
+    <div class="page" id="bonus2">
+        <div class="headingLabel">オマケ</div>
+        <div class="text">
+            あなたはプレイデータが無い状態から始め、<br />
+            再読み込みをせず、3分30秒以内にクリアしました
+        </div>
+        <div class="text"></div>
+        <div class="button back" data-xy="[0,1]">戻る</div>
+    </div>
+</div>
