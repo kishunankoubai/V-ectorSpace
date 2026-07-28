@@ -187,7 +187,3 @@ export class PageInteraction {
         }
     }
 }
-
-document.body.addEventListener("mousemove", () => {
-    document.body.classList.remove("cursorHidden");
-});

@@ -63,6 +63,7 @@ export class ScenePlay extends Scene {
                     direction: "normal",
                     iterations: 1,
                     easing: "ease-in",
+                    fill: "forwards",
                 }
             );
             endAnimation.play();

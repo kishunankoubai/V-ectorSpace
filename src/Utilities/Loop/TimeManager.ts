@@ -6,7 +6,7 @@ export class TimeManager extends MyEventListener {
      * stop
      * reset
      */
-    private lastElapsedTime: number = 0;
+    protected lastElapsedTime: number = 0;
     private intervalStartTime: number | null = null;
     private lastStopTime: number | null = 0;
     private speedMagnification: number = 1;
@@ -47,7 +47,7 @@ export class TimeManager extends MyEventListener {
 
     get g$elapsedTime(): number {
         if (!this.intervalStartTime) return 0;
-        if (this.lastStopTime) return this.lastStopTime + this.lastElapsedTime;
+        if (this.lastStopTime) return this.lastElapsedTime;
         return (Date.now() - this.intervalStartTime) * this.speedMagnification + this.lastElapsedTime;
     }
 }

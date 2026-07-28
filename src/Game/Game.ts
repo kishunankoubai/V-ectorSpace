@@ -57,6 +57,7 @@ export class Game extends MyEventListener {
         this.loop.addHandler("loop", this.loopHandler.bind(this));
         this.loop.addHandler("latestFrameLoop", () => this.canvas.draw());
         this.loop.s$loopFrequency = 1000 / 60;
+        this.loop.s$onTime = false;
 
         this.canvas.setZoom(2.5);
 

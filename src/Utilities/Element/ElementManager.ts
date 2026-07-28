@@ -84,11 +84,7 @@ export class ElementManager extends MyEventListener {
             } else subPage.style.display = "none";
         });
 
-        if (!eventIgnore) {
-            this.executeEvent("openSubPage", subPages[newIndex]);
-            this.executeEvent(`openSubPage-${page.id}`, subPages[newIndex]);
-            this.executeEvent(`openSubPage-${page.id}-${newIndex}`, subPages[newIndex]);
-        }
+        if (!eventIgnore) this.executeEvent(["openSubPage", `openSubPage-${page.id}`, `openSubPage-${page.id}-${newIndex}`], subPages[newIndex]);
     }
 
     scrollToCenter(element: HTMLElement): void {

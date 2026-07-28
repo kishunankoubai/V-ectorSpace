@@ -9,9 +9,14 @@ export class LoopManager extends TimeManager {
     private loopFrequency: number = 0;
     private loopCount: number = 0;
     private loopAnimationFrame: number | null = null;
+    private onTime: boolean = true;
 
     get g$loopFrequency(): number {
         return this.loopFrequency;
+    }
+
+    get g$onTime(): boolean {
+        return this.onTime;
     }
 
     set s$loopFrequency(loopFrequency: number) {
@@ -21,6 +26,10 @@ export class LoopManager extends TimeManager {
         }
         this.loopFrequency = loopFrequency;
         this.loopCount = this.getGoalCount(this.loopFrequency);
+    }
+
+    set s$onTime(onTime: boolean) {
+        this.onTime = onTime;
     }
 
     reset() {
@@ -43,14 +52,24 @@ export class LoopManager extends TimeManager {
 
     private loop() {
         const goalCount = this.getGoalCount(this.loopFrequency);
+        //goalCountが正常値ではないとき(loopFrequencyが0のときなど)
         if (!Number.isFinite(goalCount) || Number.isNaN(goalCount)) {
             this.executeEvent("loop", this);
             this.loopCount++;
             this.executeEvent("latestFrameLoop", this);
         } else if (goalCount > this.loopCount) {
-            while (goalCount > this.loopCount) {
+            //onTimeがtrueなら遅れている場合追いつこうとする
+            const maxCount = Math.round(((this.loopFrequency * 60) / 1000) * (this.onTime ? 4 : 1));
+            if (goalCount - this.loopCount > maxCount) {
+                this.lastElapsedTime -= Math.ceil((goalCount - this.loopCount - 1) * this.loopFrequency);
+                // console.log(`1frameあたりのループ回数が多すぎます：${goalCount - this.loopCount}`);
                 this.executeEvent("loop", this);
                 this.loopCount++;
+            } else {
+                while (goalCount > this.loopCount) {
+                    this.executeEvent("loop", this);
+                    this.loopCount++;
+                }
             }
             this.executeEvent("latestFrameLoop", this);
         }

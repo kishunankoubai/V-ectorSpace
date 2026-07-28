@@ -12,13 +12,15 @@ type PageMemory = {
 
 export class PageManager extends MyEventListener {
     /*
-     * changePage*
-     * openPage*
-     * closePage*
-     * openSameLayerPage*
-     * openUpperLayerPage*
-     * openSceneFirstPage
-     * backPage*
+     * changePage* ページ変更全般
+     * trueChangePage* ページの表示状態が完全に変わるページ変更
+     * openPage* ページを開いたとき
+     * closePage* ページを閉じたとき
+     * openSameLayerPage* 同レイヤーのページを開いたとき
+     * openUpperLayerPage* より上のレイヤーのページを開いたとき
+     * openSceneFirstPage シーンにとって最初のページを開いたとき
+     * backPage* ページを戻った時
+     * trueBackPage* ページの表示状態が完全に変わるbackPage
      */
 
     private static pageMemories: PageMemory[] = [];
@@ -29,11 +31,8 @@ export class PageManager extends MyEventListener {
 
     constructor(scene: Scene | SceneClass) {
         super();
-        if (scene instanceof Scene) {
-            PageManager.currentSceneClass = getConstructor(scene);
-        } else {
-            PageManager.currentSceneClass = scene;
-        }
+        if (scene instanceof Scene) PageManager.currentSceneClass = getConstructor(scene);
+        else PageManager.currentSceneClass = scene;
     }
 
     get g$isInitialized(): boolean {
@@ -54,9 +53,7 @@ export class PageManager extends MyEventListener {
      * シーンごとによる初期化
      */
     sceneInitialize(): void {
-        if (this.initializeFlag.g$finished) {
-            return;
-        }
+        if (this.initializeFlag.g$finished) return;
         this.pages = Array.from(document.querySelectorAll(".page")).map((element) => new Page(element.id));
     }
 
@@ -108,25 +105,16 @@ export class PageManager extends MyEventListener {
         let displayPageIds = PageManager.pageMemories.filter((memory) => memory.scene === PageManager.currentSceneClass).at(-1)?.displayingPageIds || [];
         displayPageIds = prevPageId ? getFilteredArray(displayPageIds, [prevPageId]) : window.structuredClone(displayPageIds);
         displayPageIds.push(pageId);
-
         this.setPagesVisibility(displayPageIds, closeImmediately);
 
         if (!eventIgnore) {
-            this.executeEvent("changePage", pageId);
-            this.executeEvent(`changePage-${pageId}`, pageId);
-            this.executeEvent("openPage", pageId);
-            this.executeEvent(`openPage-${pageId}`, pageId);
+            this.executeEvent(["changePage", `changePage-${pageId}`, "openPage", `openPage-${pageId}`], pageId);
             if (prevPageId) {
-                this.executeEvent("closePage", prevPageId);
-                this.executeEvent(`closePage-${prevPageId}`, prevPageId);
-                this.executeEvent("openSameLayerPage", pageId);
-                this.executeEvent(`openSameLayerPage-${pageId}`, pageId);
+                this.executeEvent(["closePage", `closePage-${prevPageId}`], prevPageId);
+                this.executeEvent(["openSameLayerPage", `openSameLayerPage-${pageId}`, "trueChangePage", `trueChangePage-${pageId}`], pageId);
             } else if (PageManager.pageMemories.length && PageManager.pageMemories.at(-1)!.scene === PageManager.currentSceneClass) {
-                this.executeEvent("openUpperLayerPage", pageId);
-                this.executeEvent(`openUpperLayerPage-${pageId}`, pageId);
-            } else {
-                this.executeEvent("openSceneFirstPage", pageId);
-            }
+                this.executeEvent(["openUpperLayerPage", `openUpperLayerPage-${pageId}`], pageId);
+            } else this.executeEvent("openSceneFirstPage", pageId);
         }
     }
 
@@ -146,10 +134,10 @@ export class PageManager extends MyEventListener {
 
         const prevMemory = PageManager.pageMemories.at(-1);
         if (prevMemory && prevMemory.scene === PageManager.currentSceneClass) {
-            const prevPage = this.getPage(prevMemory.principlePageId)!;
+            const prevLayer = this.getPage(prevMemory.principlePageId)?.g$layer ?? 0;
 
-            if (prevPage.g$layer < page.g$layer) this.openPageHandler(eventIgnore, page.g$id);
-            else if (prevPage.g$layer == page.g$layer) this.openPageHandler(eventIgnore, page.g$id, prevMemory.principlePageId, closeImmediately);
+            if (prevLayer < page.g$layer) this.openPageHandler(eventIgnore, page.g$id);
+            else if (prevLayer == page.g$layer) this.openPageHandler(eventIgnore, page.g$id, prevMemory.principlePageId, closeImmediately);
             else throw Error("現在のレイヤーを下回るページには遷移できません");
         } else this.openPageHandler(eventIgnore, page.g$id);
     }
@@ -169,26 +157,30 @@ export class PageManager extends MyEventListener {
         PageManager.pageMemories = PageManager.pageMemories.slice(0, -fixedBack);
         if (currentMemory === memory) return;
 
+        const layer = this.g$currentPage?.g$layer ?? 0;
         let pageManager: PageManager = this;
 
+        let prevLayer = 0;
         if (memory.scene !== currentMemory.scene) {
             await sceneManager.change(memory.scene, false);
             pageManager = sceneManager.g$currentScene!.g$pageManager;
             pageManager.setPagesVisibility(memory.displayingPageIds);
+            prevLayer = Infinity;
         } else {
             this.setPagesVisibility(memory.displayingPageIds);
+            prevLayer = this.g$currentPage!.g$layer;
         }
 
         if (!eventIgnore) {
-            pageManager.executeEvent("changePage", memory.principlePageId);
-            pageManager.executeEvent(`changePage-${memory.principlePageId}`, memory.principlePageId);
+            pageManager.executeEvent(["changePage", `changePage-${memory.principlePageId}`], memory.principlePageId);
             const closePageIds = getFilteredArray(currentMemory.displayingPageIds, memory.displayingPageIds);
             if (closePageIds) this.executeEvent("closePage");
             closePageIds.forEach((pageId) => {
                 this.executeEvent(`closePage-${pageId}`);
             });
-            pageManager.executeEvent("backPage");
-            pageManager.executeEvent(`backPage-${memory.principlePageId}`, memory.principlePageId);
+            if (layer >= prevLayer)
+                pageManager.executeEvent(["trueBackPage", `trueBackPage-${memory.principlePageId}`, "trueChangePage", `trueChangePage-${memory.principlePageId}`], memory.principlePageId);
+            pageManager.executeEvent(["backPage", `backPage-${memory.principlePageId}`], memory.principlePageId);
         }
     }
 

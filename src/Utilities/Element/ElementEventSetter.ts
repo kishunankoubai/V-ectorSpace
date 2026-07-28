@@ -31,7 +31,7 @@ export class ElementEventSetter extends SceneSetter {
             next.addEventListener("click", () => this.elementManager.openSubPageRelatively(1));
         });
         document.querySelectorAll<HTMLElement>(".page:has(.subPage)").forEach((page) => {
-            this.scene.g$pageManager.addHandler(`openPage-${page.id}`, () => {
+            this.scene.g$pageManager.addHandler(`changePage-${page.id}`, () => {
                 this.elementManager.initializeSubPage();
             });
         });
@@ -58,7 +58,7 @@ export class ElementEventSetter extends SceneSetter {
             });
 
             //selectorの選択ページにおいて、選択済みのものがあるならそれにfocusする
-            this.scene.g$pageManager.addHandler(`openPage-${page.id}`, () => {
+            this.scene.g$pageManager.addHandler(`changePage-${page.id}`, () => {
                 options.find((option) => option.classList.contains("selectedOption"))?.focus();
             });
         });

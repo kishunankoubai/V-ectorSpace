@@ -34,6 +34,10 @@ export class PageInteractionSetter extends SceneSetter {
             element.tabIndex = 0;
         });
 
+        document.addEventListener("mousemove", () => {
+            document.body.classList.remove("cursorHidden");
+        });
+
         //input要素を触った後にそれを含む要素にfocusさせる
         document.querySelectorAll<HTMLElement>(".rangeContainer[data-mapping]").forEach((element) => {
             element.querySelectorAll("input").forEach((input) => {

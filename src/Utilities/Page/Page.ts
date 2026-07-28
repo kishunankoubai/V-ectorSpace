@@ -99,11 +99,11 @@ export class Page {
         else return 0;
     }
 
-    hasClosed() {
-        return observe(() => (this.closeAnimation?.playState || "finished") != "running" && this.element.style.display == "none");
+    hasClosed(maxTime: number = 3000) {
+        return observe(() => (this.closeAnimation?.playState || "finished") != "running" && this.element.style.display == "none", maxTime);
     }
 
-    hasOpened() {
-        return observe(() => (this.openAnimation?.playState || "finished") != "running");
+    hasOpened(maxTime: number = 3000) {
+        return observe(() => (this.openAnimation?.playState || "finished") != "running", maxTime);
     }
 }
